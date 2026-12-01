@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Testing: publishes the plain HTML/CSS/JS copy in html-css-js/.
+# To go back to the Astro site, restore the previous version of this file
+# (git show 5ba0e27:.github/workflows/deploy.yml).
+
 on:
   push:
     branches: [main]
@@ -15,20 +19,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: withastro/action@v3
-        with:
-          node-version: 24
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: html-css-js
       - id: deployment
         uses: actions/deploy-pages@v4
