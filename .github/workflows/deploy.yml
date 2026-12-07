@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Testing: publishes the plain HTML/CSS/JS copy in html-css-js/.
-# To go back to the Astro site, restore the previous version of this file
-# (git show 5ba0e27:.github/workflows/deploy.yml).
+# Publishes the plain HTML/CSS/JS site in html-css-js/.
+# The Astro version is still in src/ and on the astro branch; to host it again,
+# restore the previous workflow: git show 5ba0e27:.github/workflows/deploy.yml
 
 on:
   push:
